@@ -1,0 +1,44 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/PaintableSurface.gd" id="1_script"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_default"]
+size = Vector3(4, 3, 0.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_static"]
+size = Vector3(4, 3, 0.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_area"]
+size = Vector3(4, 3, 0.4)
+
+[node name="PaintableSurface" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_default")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="StaticCollision" type="CollisionShape3D" parent="StaticBody3D"]
+shape = SubResource("BoxShape3D_static")
+
+[node name="ColorArea" type="Area3D" parent="."]
+collision_layer = 4
+collision_mask = 8
+monitoring = false
+monitorable = true
+
+[node name="AreaCollision" type="CollisionShape3D" parent="ColorArea"]
+shape = SubResource("BoxShape3D_area")
+
+[node name="ColorLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.25)
+visible = false
+pixel_size = 0.008
+billboard = 0
+text = "(0,0,0) White"
+font_size = 36
+outline_size = 6
+outline_modulate = Color(1, 1, 1, 0.75)

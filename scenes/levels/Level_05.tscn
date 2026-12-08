@@ -1,0 +1,168 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://by2dtot2fnli7" path="res://scripts/LevelBase.gd" id="1_level"]
+[ext_resource type="Script" uid="uid://cw5yq5ad7gjnb" path="res://scripts/SolidWhiteBlock.gd" id="2_white"]
+[ext_resource type="Script" uid="uid://dlf58n07r3fxb" path="res://scripts/GoalZone.gd" id="3_goal"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/OuterBlackBox.tscn" id="4_outer"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/PaintableSurface.tscn" id="5_paintable"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/ColoredObstacle.tscn" id="6_obstacle"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/BlackKillZone.tscn" id="7_black"]
+
+[sub_resource type="Environment" id="Environment_clean"]
+background_mode = 1
+background_color = Color(0.05, 0.05, 0.06, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.62
+
+[node name="Level_05" type="Node3D" unique_id=204693186]
+script = ExtResource("1_level")
+level_title = "COOLORS — Level 05: Chromatic Divide"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1217215589]
+environment = SubResource("Environment_clean")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=195315491]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 14, 0)
+light_energy = 0.45
+shadow_enabled = true
+shadow_opacity = 0.22
+
+[node name="OuterBlackBox" parent="." unique_id=1541507149 instance=ExtResource("4_outer")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -5)
+box_size = Vector3(52, 24, 68)
+
+[node name="Players" type="Node3D" parent="." unique_id=1766539273]
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=1811523771]
+spawn_path = NodePath("../Players")
+
+[node name="Spawns" type="Node3D" parent="." unique_id=531268052]
+
+[node name="SpawnP1" type="Marker3D" parent="Spawns" unique_id=429468745]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0.05, 13)
+
+[node name="SpawnP2" type="Marker3D" parent="Spawns" unique_id=336456223]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0.05, 13)
+
+[node name="Architecture" type="Node3D" parent="." unique_id=693141739]
+
+[node name="MainFloor" type="StaticBody3D" parent="Architecture" unique_id=67415913]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -5)
+collision_mask = 0
+script = ExtResource("2_white")
+block_size = Vector3(16, 1, 44)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="WestWall" type="StaticBody3D" parent="Architecture" unique_id=817254750]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 3, -5)
+collision_mask = 0
+script = ExtResource("2_white")
+block_size = Vector3(1, 6, 44)
+tint_color = Color(0.93, 0.93, 0.95, 1)
+
+[node name="EastWall" type="StaticBody3D" parent="Architecture" unique_id=797856590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 3, -5)
+collision_mask = 0
+script = ExtResource("2_white")
+block_size = Vector3(1, 6, 44)
+tint_color = Color(0.93, 0.93, 0.95, 1)
+
+[node name="SouthWall" type="StaticBody3D" parent="Architecture" unique_id=1972240171]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 17.5)
+collision_mask = 0
+script = ExtResource("2_white")
+block_size = Vector3(18, 6, 1)
+tint_color = Color(0.93, 0.93, 0.95, 1)
+
+[node name="NorthWall" type="StaticBody3D" parent="Architecture" unique_id=1205053258]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -27.5)
+collision_mask = 0
+script = ExtResource("2_white")
+block_size = Vector3(18, 6, 1)
+tint_color = Color(0.93, 0.93, 0.95, 1)
+
+[node name="Stage3LeftPillar" type="StaticBody3D" parent="Architecture" unique_id=1024708287]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 3, -12)
+collision_mask = 0
+script = ExtResource("2_white")
+block_size = Vector3(4, 6, 0.8)
+tint_color = Color(0.9, 0.9, 0.92, 1)
+
+[node name="Stage3RightPillar" type="StaticBody3D" parent="Architecture" unique_id=1644148433]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 3, -12)
+collision_mask = 0
+script = ExtResource("2_white")
+block_size = Vector3(4, 6, 0.8)
+tint_color = Color(0.9, 0.9, 0.92, 1)
+
+[node name="FloorStrip1" type="StaticBody3D" parent="Architecture" unique_id=1838296974]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.005, 6)
+collision_mask = 0
+script = ExtResource("2_white")
+block_size = Vector3(16, 0.1, 0.3)
+tint_color = Color(0.82, 0.82, 0.86, 1)
+
+[node name="FloorStrip2" type="StaticBody3D" parent="Architecture" unique_id=1946162995]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.005, -12)
+collision_mask = 0
+script = ExtResource("2_white")
+block_size = Vector3(16, 0.1, 0.3)
+tint_color = Color(0.82, 0.82, 0.86, 1)
+
+[node name="FloorStrip3" type="StaticBody3D" parent="Architecture" unique_id=1995139018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.005, -18.5)
+collision_mask = 0
+script = ExtResource("2_white")
+block_size = Vector3(16, 0.1, 0.3)
+tint_color = Color(0.82, 0.82, 0.86, 1)
+
+[node name="PuzzleElements" type="Node3D" parent="." unique_id=29972719]
+
+[node name="ResetPit1" parent="PuzzleElements" unique_id=1678772315 instance=ExtResource("7_black")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 0.08, 13.5)
+zone_size = Vector3(1.8, 0.16, 1.8)
+kill_reason = "Reset Pit 1"
+
+[node name="ResetPit2" parent="PuzzleElements" unique_id=312937345 instance=ExtResource("7_black")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 0.08, 11.1)
+zone_size = Vector3(1.8, 0.16, 1.8)
+kill_reason = "Reset Pit 2"
+
+[node name="Stage1_CyanBarrier" parent="PuzzleElements" unique_id=297702043 instance=ExtResource("6_obstacle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 6)
+cmy_color = Vector3i(1, 0, 0)
+obstacle_size = Vector3(16, 6, 0.45)
+show_cmy_label = false
+
+[node name="Stage2_MovingHeadBeam" parent="PuzzleElements" unique_id=1539960968 instance=ExtResource("6_obstacle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.66, 2)
+cmy_color = Vector3i(1, 2, 0)
+obstacle_size = Vector3(16, 0.56, 0.45)
+show_cmy_label = false
+move_enabled = true
+move_offset = Vector3(0, 0, -9)
+move_speed = 1.25
+
+[node name="Stage2_PracticeCanvas" parent="PuzzleElements" unique_id=1564111068 instance=ExtResource("5_paintable")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -7.75, 2, -2.5)
+surface_size = Vector3(4, 3, 0.35)
+show_cmy_label = false
+
+[node name="Stage3_PaintableVaultWall" parent="PuzzleElements" unique_id=218084344 instance=ExtResource("5_paintable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -12)
+surface_size = Vector3(8, 6, 0.5)
+show_cmy_label = false
+
+[node name="Stage4_FinaleGate" parent="PuzzleElements" unique_id=1280680660 instance=ExtResource("6_obstacle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -18.5)
+cmy_color = Vector3i(1, 2, 3)
+obstacle_size = Vector3(16, 6, 0.45)
+show_cmy_label = false
+
+[node name="GoalZone" type="Node3D" parent="PuzzleElements" unique_id=1000580824]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -23.5)
+script = ExtResource("3_goal")
+pad_size = Vector3(6, 0.2, 4)
+victory_message = "LEVEL 05 COMPLETE! Both players solved Chromatic Divide!"
+required_players = 2

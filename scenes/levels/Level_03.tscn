@@ -1,0 +1,276 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/LevelBase.gd" id="1_tqvfx"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/OuterBlackBox.tscn" id="2_gmvll"]
+[ext_resource type="Script" path="res://scripts/OuterBlackBox.gd" id="3_mr7xf"]
+[ext_resource type="Script" path="res://scripts/SolidWhiteBlock.gd" id="4_x63ga"]
+[ext_resource type="Script" path="res://scripts/PaintBasin.gd" id="5_sywh5"]
+[ext_resource type="Script" path="res://scripts/ResetPlate.gd" id="6_qs6ra"]
+[ext_resource type="Script" path="res://scripts/LevelSign.gd" id="7_x5lii"]
+[ext_resource type="Script" path="res://scripts/ColorPlatform.gd" id="8_5dxya"]
+[ext_resource type="Script" path="res://scripts/Checkpoint.gd" id="9_fei51"]
+[ext_resource type="Script" path="res://scripts/GoalZone.gd" id="10_ag8wc"]
+
+[sub_resource type="Environment" id="Environment_eaars"]
+background_mode = 1
+background_color = Color(0.05, 0.05, 0.06, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.62
+
+[node name="Level_03" type="Node3D" unique_id=2054566120]
+script = ExtResource("1_tqvfx")
+level_title = "COOLORS — Level 03: Stepping Stones"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1659187889]
+environment = SubResource("Environment_eaars")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=837220419]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 14, 0)
+light_energy = 0.45
+shadow_enabled = true
+shadow_opacity = 0.22
+
+[node name="OuterBlackBox" type="Node3D" parent="." unique_id=1477370975 instance=ExtResource("2_gmvll")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -44.6)
+script = ExtResource("3_mr7xf")
+box_size = Vector3(40, 30, 113.2)
+
+[node name="Players" type="Node3D" parent="." unique_id=2056843624]
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=136226618]
+spawn_path = NodePath("../Players")
+
+[node name="Spawns" type="Node3D" parent="." unique_id=2078235458]
+
+[node name="SpawnP1" type="Marker3D" parent="Spawns" unique_id=1054888728]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0.05, 1.8)
+
+[node name="SpawnP2" type="Marker3D" parent="Spawns" unique_id=2062847236]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0.05, 1.8)
+
+[node name="Course" type="Node3D" parent="." unique_id=1599228398]
+
+[node name="Island01" type="Node3D" parent="Course" unique_id=1936369002]
+
+[node name="Ground" type="StaticBody3D" parent="Course/Island01" unique_id=1927611109]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+script = ExtResource("4_x63ga")
+block_size = Vector3(6, 0.5, 6.4)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Basin" type="Node3D" parent="Course/Island01" unique_id=2147240438]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85, 0, -0.2)
+script = ExtResource("5_sywh5")
+
+[node name="ResetPlate" type="Node3D" parent="Course/Island01" unique_id=936038374]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0.3)
+script = ExtResource("6_qs6ra")
+target = NodePath("../Basin")
+plate_size = 1.1
+
+[node name="IntroSign" type="Node3D" parent="Course/Island01" unique_id=1504717244]
+transform = Transform3D(0.88294756, 0, 0.46947157, 0, 1, 0, -0.46947157, 0, 0.88294756, -2.15, 0, -1.7)
+script = ExtResource("7_x5lii")
+eyebrow = "LEVEL 03"
+title = "Stepping Stones"
+body = "Colour platforms only hold you if your legs match. Paint the basin, step in, then jump."
+recipe = PackedInt32Array()
+board_size = Vector2(2.55, 1.4)
+
+[node name="Platform01" type="StaticBody3D" parent="Course" unique_id=732627850]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.10000001, -6)
+script = ExtResource("8_5dxya")
+size = Vector3(2.6, 0.4, 2.6)
+
+[node name="Island02" type="Node3D" parent="Course" unique_id=180785024]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -11.8)
+
+[node name="Ground" type="StaticBody3D" parent="Course/Island02" unique_id=1603809752]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+script = ExtResource("4_x63ga")
+block_size = Vector3(4.2, 0.5, 4.2)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Basin" type="Node3D" parent="Course/Island02" unique_id=866815603]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85, 0, -0.2)
+script = ExtResource("5_sywh5")
+
+[node name="ResetPlate" type="Node3D" parent="Course/Island02" unique_id=971391291]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0.3)
+script = ExtResource("6_qs6ra")
+target = NodePath("../Basin")
+plate_size = 1.1
+
+[node name="Platform02" type="StaticBody3D" parent="Course" unique_id=427847745]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.2, -17.6)
+script = ExtResource("8_5dxya")
+cmy = Vector3i(0, 0, 3)
+size = Vector3(2.6, 0.4, 2.6)
+
+[node name="Island03" type="Node3D" parent="Course" unique_id=250446272]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, -23.4)
+
+[node name="Ground" type="StaticBody3D" parent="Course/Island03" unique_id=1678553746]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+script = ExtResource("4_x63ga")
+block_size = Vector3(4.2, 0.5, 4.2)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Basin" type="Node3D" parent="Course/Island03" unique_id=689242748]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85, 0, -0.2)
+script = ExtResource("5_sywh5")
+
+[node name="ResetPlate" type="Node3D" parent="Course/Island03" unique_id=2050454254]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0.3)
+script = ExtResource("6_qs6ra")
+target = NodePath("../Basin")
+plate_size = 1.1
+
+[node name="Checkpoint" type="Node3D" parent="Course/Island03" unique_id=1393173719]
+script = ExtResource("9_fei51")
+area_size = Vector3(4.2, 2.4, 4.2)
+beacon_offset = Vector3(-1.7499999, 0, -1.7499999)
+
+[node name="Platform03" type="StaticBody3D" parent="Course" unique_id=1408405124]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0.3, -29.2)
+script = ExtResource("8_5dxya")
+cmy = Vector3i(0, 2, 0)
+size = Vector3(2.6, 0.4, 2.6)
+
+[node name="Island04" type="Node3D" parent="Course" unique_id=1604627643]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0.2, -35)
+
+[node name="Ground" type="StaticBody3D" parent="Course/Island04" unique_id=299171450]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+script = ExtResource("4_x63ga")
+block_size = Vector3(4.2, 0.5, 4.2)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Basin" type="Node3D" parent="Course/Island04" unique_id=429086297]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85, 0, -0.2)
+script = ExtResource("5_sywh5")
+
+[node name="ResetPlate" type="Node3D" parent="Course/Island04" unique_id=367651057]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0.3)
+script = ExtResource("6_qs6ra")
+target = NodePath("../Basin")
+plate_size = 1.1
+
+[node name="Platform04" type="StaticBody3D" parent="Course" unique_id=2114389005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.40000004, -40.9)
+script = ExtResource("8_5dxya")
+cmy = Vector3i(3, 0, 3)
+size = Vector3(2.6, 0.4, 2.6)
+
+[node name="Island05" type="Node3D" parent="Course" unique_id=1399734888]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.4, -46.8)
+
+[node name="Ground" type="StaticBody3D" parent="Course/Island05" unique_id=1625128543]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+script = ExtResource("4_x63ga")
+block_size = Vector3(4.2, 0.5, 4.2)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Basin" type="Node3D" parent="Course/Island05" unique_id=533991970]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85, 0, -0.2)
+script = ExtResource("5_sywh5")
+
+[node name="ResetPlate" type="Node3D" parent="Course/Island05" unique_id=1014346784]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0.3)
+script = ExtResource("6_qs6ra")
+target = NodePath("../Basin")
+plate_size = 1.1
+
+[node name="Checkpoint" type="Node3D" parent="Course/Island05" unique_id=513685564]
+script = ExtResource("9_fei51")
+index = 2
+area_size = Vector3(4.2, 2.4, 4.2)
+beacon_offset = Vector3(-1.7499999, 0, -1.7499999)
+
+[node name="Platform05" type="StaticBody3D" parent="Course" unique_id=1361257391]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.6, -52.8)
+script = ExtResource("8_5dxya")
+cmy = Vector3i(0, 3, 3)
+size = Vector3(2.6, 0.4, 2.6)
+
+[node name="Island06" type="Node3D" parent="Course" unique_id=1624107936]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -58.8)
+
+[node name="Ground" type="StaticBody3D" parent="Course/Island06" unique_id=1015148121]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+script = ExtResource("4_x63ga")
+block_size = Vector3(4.2, 0.5, 4.2)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Basin" type="Node3D" parent="Course/Island06" unique_id=720757115]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85, 0, -0.2)
+script = ExtResource("5_sywh5")
+
+[node name="ResetPlate" type="Node3D" parent="Course/Island06" unique_id=1782652902]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0.3)
+script = ExtResource("6_qs6ra")
+target = NodePath("../Basin")
+plate_size = 1.1
+
+[node name="Platform06" type="StaticBody3D" parent="Course" unique_id=1189304373]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0.7, -64.8)
+script = ExtResource("8_5dxya")
+cmy = Vector3i(3, 3, 0)
+size = Vector3(2.6, 0.4, 2.6)
+
+[node name="Island07" type="Node3D" parent="Course" unique_id=1053795109]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0.6, -70.9)
+
+[node name="Ground" type="StaticBody3D" parent="Course/Island07" unique_id=1751958043]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+script = ExtResource("4_x63ga")
+block_size = Vector3(4.2, 0.5, 4.2)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Basin" type="Node3D" parent="Course/Island07" unique_id=2064910522]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85, 0, -0.2)
+script = ExtResource("5_sywh5")
+
+[node name="ResetPlate" type="Node3D" parent="Course/Island07" unique_id=1910401232]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0.3)
+script = ExtResource("6_qs6ra")
+target = NodePath("../Basin")
+plate_size = 1.1
+
+[node name="Checkpoint" type="Node3D" parent="Course/Island07" unique_id=1412390146]
+script = ExtResource("9_fei51")
+index = 3
+area_size = Vector3(4.2, 2.4, 4.2)
+beacon_offset = Vector3(-1.7499999, 0, -1.7499999)
+
+[node name="Platform07" type="StaticBody3D" parent="Course" unique_id=596400919]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -77)
+script = ExtResource("8_5dxya")
+cmy = Vector3i(2, 0, 3)
+size = Vector3(2.6, 0.4, 2.6)
+
+[node name="Island08" type="Node3D" parent="Course" unique_id=1655237820]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.7, -83.1)
+
+[node name="Ground" type="StaticBody3D" parent="Course/Island08" unique_id=1707749020]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+script = ExtResource("4_x63ga")
+block_size = Vector3(4.2, 0.5, 4.2)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Basin" type="Node3D" parent="Course/Island08" unique_id=1530889897]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85, 0, -0.2)
+script = ExtResource("5_sywh5")
+
+[node name="ResetPlate" type="Node3D" parent="Course/Island08" unique_id=1411277625]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0.3)
+script = ExtResource("6_qs6ra")
+target = NodePath("../Basin")
+plate_size = 1.1
+
+[node name="GoalZone" type="Node3D" parent="." unique_id=1051715961]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.75, -89.2)
+script = ExtResource("10_ag8wc")
+pad_size = Vector3(5, 0.3, 5)
+solid = true

@@ -1,0 +1,89 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/ControlsPanel.gd" id="1_controls"]
+
+[node name="ControlsPanel" type="ColorRect"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.086, 0.082, 0.102, 0.55)
+script = ExtResource("1_controls")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(640, 0)
+layout_mode = 2
+theme_type_variation = &"Card"
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/Card"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="AccentBar" type="HBoxContainer" parent="CenterContainer/Card/VBox"]
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="C" type="ColorRect" parent="CenterContainer/Card/VBox/AccentBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0, 0.639, 0.878, 1)
+
+[node name="M" type="ColorRect" parent="CenterContainer/Card/VBox/AccentBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0.902, 0, 0.494, 1)
+
+[node name="Y" type="ColorRect" parent="CenterContainer/Card/VBox/AccentBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(1, 0.831, 0, 1)
+
+[node name="Eyebrow" type="Label" parent="CenterContainer/Card/VBox"]
+layout_mode = 2
+theme_type_variation = &"Eyebrow"
+text = "HOW TO PLAY"
+
+[node name="Title" type="Label" parent="CenterContainer/Card/VBox"]
+layout_mode = 2
+theme_type_variation = &"HeaderLarge"
+theme_override_font_sizes/font_size = 26
+text = "Controls"
+
+[node name="HSeparator1" type="HSeparator" parent="CenterContainer/Card/VBox"]
+layout_mode = 2
+
+[node name="Columns" type="HBoxContainer" parent="CenterContainer/Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 36
+
+[node name="HSeparator2" type="HSeparator" parent="CenterContainer/Card/VBox"]
+layout_mode = 2
+
+[node name="ButtonsRow" type="HBoxContainer" parent="CenterContainer/Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Tip" type="Label" parent="CenterContainer/Card/VBox/ButtonsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_type_variation = &"Caption"
+theme_override_font_sizes/font_size = 13
+text = "Tip: paint your partner, not just the walls."
+
+[node name="BackButton" type="Button" parent="CenterContainer/Card/VBox/ButtonsRow"]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+text = "BACK"

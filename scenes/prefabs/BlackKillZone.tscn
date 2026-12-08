@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/BlackKillZone.gd" id="1_script"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_kill"]
+size = Vector3(3, 0.5, 3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kill"]
+size = Vector3(3, 0.5, 3)
+
+[node name="BlackKillZone" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_kill")
+
+[node name="KillArea" type="Area3D" parent="."]
+collision_layer = 16
+collision_mask = 8
+monitoring = true
+monitorable = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="KillArea"]
+shape = SubResource("BoxShape3D_kill")

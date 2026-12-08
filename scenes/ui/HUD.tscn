@@ -1,0 +1,505 @@
+[gd_scene format=3 uid="uid://4iaa38mu80wa"]
+
+[ext_resource type="Script" uid="uid://nfn67bfatuaj" path="res://scripts/HUD.gd" id="1_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/SettingsPanel.tscn" id="2_settings"]
+[ext_resource type="Script" uid="uid://dywcr1gibv5ys" path="res://scripts/ui/Reticle.gd" id="3_reticle"]
+[ext_resource type="Script" uid="uid://nnrcrvbna53d" path="res://scripts/ui/BodyFigure.gd" id="4_figure"]
+[ext_resource type="FontVariation" path="res://assets/fonts/body_bold.tres" id="5_bodybold"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ControlsPanel.tscn" id="6_controls"]
+
+[node name="HUD" type="CanvasLayer" unique_id=1678436001]
+script = ExtResource("1_hud")
+
+[node name="BannerRow" type="HBoxContainer" parent="." unique_id=2038237039]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 24.0
+offset_bottom = 24.0
+grow_horizontal = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="BannerPanel" type="PanelContainer" parent="BannerRow" unique_id=723574053]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"HudPanel"
+
+[node name="BannerLabel" type="Label" parent="BannerRow/BannerPanel" unique_id=159887132]
+layout_mode = 2
+theme_type_variation = &"HudTitle"
+text = "SIMULTANEOUS DEATH — FULL LEVEL RESET!"
+horizontal_alignment = 1
+
+[node name="CrosshairContainer" type="Control" parent="." unique_id=965355719]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Reticle" type="Control" parent="CrosshairContainer" unique_id=832294039]
+anchors_preset = 0
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+mouse_filter = 2
+script = ExtResource("3_reticle")
+
+[node name="ColorTooltipPanel" type="PanelContainer" parent="CrosshairContainer" unique_id=1741750445]
+visible = false
+layout_mode = 0
+offset_left = -125.0
+offset_top = 26.0
+offset_right = 125.0
+offset_bottom = 96.0
+mouse_filter = 2
+theme_type_variation = &"HudPanel"
+
+[node name="VBox" type="VBoxContainer" parent="CrosshairContainer/ColorTooltipPanel" unique_id=1829148070]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="HeaderRow" type="HBoxContainer" parent="CrosshairContainer/ColorTooltipPanel/VBox" unique_id=281136852]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Swatch" type="ColorRect" parent="CrosshairContainer/ColorTooltipPanel/VBox/HeaderRow" unique_id=1145617948]
+custom_minimum_size = Vector2(14, 14)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="TitleLabel" type="Label" parent="CrosshairContainer/ColorTooltipPanel/VBox/HeaderRow" unique_id=1215243404]
+layout_mode = 2
+theme_type_variation = &"HudLabel"
+theme_override_fonts/font = ExtResource("5_bodybold")
+text = "Painted Surface"
+
+[node name="TupleLabel" type="Label" parent="CrosshairContainer/ColorTooltipPanel/VBox/HeaderRow" unique_id=184346400]
+layout_mode = 2
+theme_type_variation = &"HudMono"
+text = "(1,2,0)"
+
+[node name="ComponentsRow" type="HBoxContainer" parent="CrosshairContainer/ColorTooltipPanel/VBox" unique_id=1178419809]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="CyanVal" type="Label" parent="CrosshairContainer/ColorTooltipPanel/VBox/ComponentsRow" unique_id=186231460]
+layout_mode = 2
+theme_type_variation = &"HudMono"
+text = "C: 1/3"
+
+[node name="MagentaVal" type="Label" parent="CrosshairContainer/ColorTooltipPanel/VBox/ComponentsRow" unique_id=887233194]
+layout_mode = 2
+theme_type_variation = &"HudMono"
+text = "M: 2/3"
+
+[node name="YellowVal" type="Label" parent="CrosshairContainer/ColorTooltipPanel/VBox/ComponentsRow" unique_id=926590520]
+layout_mode = 2
+theme_type_variation = &"HudMono"
+text = "Y: 0/3"
+
+[node name="FormulaLabel" type="Label" parent="CrosshairContainer/ColorTooltipPanel/VBox" unique_id=1109091498]
+layout_mode = 2
+theme_type_variation = &"HudLabel"
+theme_override_colors/font_color = Color(0.949, 0.933, 0.902, 0.7)
+theme_override_font_sizes/font_size = 12
+text = "Cyan 1/3 + Magenta 2/3"
+horizontal_alignment = 1
+
+[node name="BodyPanel" type="PanelContainer" parent="." unique_id=1042541318]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = -124.0
+offset_right = 268.0
+offset_bottom = -18.0
+grow_vertical = 0
+theme_type_variation = &"HudPanel"
+
+[node name="HBox" type="HBoxContainer" parent="BodyPanel" unique_id=1066031262]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Figure" type="Control" parent="BodyPanel/HBox" unique_id=528664090]
+custom_minimum_size = Vector2(44, 82)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("4_figure")
+
+[node name="Rows" type="VBoxContainer" parent="BodyPanel/HBox" unique_id=1791144104]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="BodyPanel/HBox/Rows" unique_id=1257037289]
+layout_mode = 2
+theme_type_variation = &"HudEyebrow"
+text = "YOUR BODY"
+
+[node name="HeadRow" type="HBoxContainer" parent="BodyPanel/HBox/Rows" unique_id=976813377]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Name" type="Label" parent="BodyPanel/HBox/Rows/HeadRow" unique_id=1909495551]
+custom_minimum_size = Vector2(46, 0)
+layout_mode = 2
+theme_type_variation = &"HudEyebrow"
+text = "HEAD"
+
+[node name="ValueLabel" type="Label" parent="BodyPanel/HBox/Rows/HeadRow" unique_id=1816359557]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"HudLabel"
+text = "White"
+
+[node name="Tuple" type="Label" parent="BodyPanel/HBox/Rows/HeadRow" unique_id=684043934]
+layout_mode = 2
+theme_type_variation = &"HudMono"
+theme_override_font_sizes/font_size = 11
+text = "0·0·0"
+
+[node name="TorsoRow" type="HBoxContainer" parent="BodyPanel/HBox/Rows" unique_id=1492847478]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Name" type="Label" parent="BodyPanel/HBox/Rows/TorsoRow" unique_id=1396297441]
+custom_minimum_size = Vector2(46, 0)
+layout_mode = 2
+theme_type_variation = &"HudEyebrow"
+text = "TORSO"
+
+[node name="ValueLabel" type="Label" parent="BodyPanel/HBox/Rows/TorsoRow" unique_id=452185025]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"HudLabel"
+text = "White"
+
+[node name="Tuple" type="Label" parent="BodyPanel/HBox/Rows/TorsoRow" unique_id=113556960]
+layout_mode = 2
+theme_type_variation = &"HudMono"
+theme_override_font_sizes/font_size = 11
+text = "0·0·0"
+
+[node name="LegsRow" type="HBoxContainer" parent="BodyPanel/HBox/Rows" unique_id=1287936400]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Name" type="Label" parent="BodyPanel/HBox/Rows/LegsRow" unique_id=1655180793]
+custom_minimum_size = Vector2(46, 0)
+layout_mode = 2
+theme_type_variation = &"HudEyebrow"
+text = "LEGS"
+
+[node name="ValueLabel" type="Label" parent="BodyPanel/HBox/Rows/LegsRow" unique_id=735767083]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"HudLabel"
+text = "White"
+
+[node name="Tuple" type="Label" parent="BodyPanel/HBox/Rows/LegsRow" unique_id=2095978828]
+layout_mode = 2
+theme_type_variation = &"HudMono"
+theme_override_font_sizes/font_size = 11
+text = "0·0·0"
+
+[node name="FlashlightPanel" type="PanelContainer" parent="." unique_id=1752833718]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -170.0
+offset_top = -118.0
+offset_right = 170.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_type_variation = &"HudPanel"
+
+[node name="VBox" type="VBoxContainer" parent="FlashlightPanel" unique_id=1221907777]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HeaderRow" type="HBoxContainer" parent="FlashlightPanel/VBox" unique_id=1254965174]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="FlashlightPanel/VBox/HeaderRow" unique_id=449395568]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"HudEyebrow"
+text = "FLASHLIGHT INK"
+
+[node name="PreviewLabel" type="Label" parent="FlashlightPanel/VBox/HeaderRow" unique_id=1676614053]
+layout_mode = 2
+theme_type_variation = &"HudMono"
+text = "Cyan 3/3 · (3,0,0)"
+
+[node name="ChannelsRow" type="HBoxContainer" parent="FlashlightPanel/VBox" unique_id=948604943]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="CyanChip" type="PanelContainer" parent="FlashlightPanel/VBox/ChannelsRow" unique_id=1019016426]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="FlashlightPanel/VBox/ChannelsRow/CyanChip" unique_id=1744420189]
+layout_mode = 2
+theme_type_variation = &"HudEyebrow"
+text = "1 · CYAN"
+horizontal_alignment = 1
+
+[node name="MagentaChip" type="PanelContainer" parent="FlashlightPanel/VBox/ChannelsRow" unique_id=1527095400]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="FlashlightPanel/VBox/ChannelsRow/MagentaChip" unique_id=1999577408]
+layout_mode = 2
+theme_type_variation = &"HudEyebrow"
+text = "2 · MAGENTA"
+horizontal_alignment = 1
+
+[node name="YellowChip" type="PanelContainer" parent="FlashlightPanel/VBox/ChannelsRow" unique_id=454403522]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="FlashlightPanel/VBox/ChannelsRow/YellowChip" unique_id=844530481]
+layout_mode = 2
+theme_type_variation = &"HudEyebrow"
+text = "3 · YELLOW"
+horizontal_alignment = 1
+
+[node name="TiersRow" type="HBoxContainer" parent="FlashlightPanel/VBox" unique_id=1954539458]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TierTitle" type="Label" parent="FlashlightPanel/VBox/TiersRow" unique_id=1699066016]
+custom_minimum_size = Vector2(84, 0)
+layout_mode = 2
+theme_type_variation = &"HudEyebrow"
+text = "INTENSITY"
+
+[node name="Tier1Chip" type="PanelContainer" parent="FlashlightPanel/VBox/TiersRow" unique_id=713035927]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="FlashlightPanel/VBox/TiersRow/Tier1Chip" unique_id=1271418532]
+layout_mode = 2
+theme_type_variation = &"HudMono"
+text = "1/3"
+horizontal_alignment = 1
+
+[node name="Tier2Chip" type="PanelContainer" parent="FlashlightPanel/VBox/TiersRow" unique_id=824563885]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="FlashlightPanel/VBox/TiersRow/Tier2Chip" unique_id=1461080606]
+layout_mode = 2
+theme_type_variation = &"HudMono"
+text = "2/3"
+horizontal_alignment = 1
+
+[node name="Tier3Chip" type="PanelContainer" parent="FlashlightPanel/VBox/TiersRow" unique_id=829131206]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="FlashlightPanel/VBox/TiersRow/Tier3Chip" unique_id=1688276111]
+layout_mode = 2
+theme_type_variation = &"HudMono"
+text = "3/3"
+horizontal_alignment = 1
+
+[node name="PauseOverlay" type="ColorRect" parent="." unique_id=1859591764]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.086, 0.082, 0.102, 0.55)
+
+[node name="CenterBox" type="CenterContainer" parent="PauseOverlay" unique_id=254474859]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="PauseOverlay/CenterBox" unique_id=783953427]
+custom_minimum_size = Vector2(430, 0)
+layout_mode = 2
+theme_type_variation = &"Card"
+
+[node name="VBox" type="VBoxContainer" parent="PauseOverlay/CenterBox/Panel" unique_id=1394852359]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="AccentBar" type="HBoxContainer" parent="PauseOverlay/CenterBox/Panel/VBox" unique_id=1295133293]
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="C" type="ColorRect" parent="PauseOverlay/CenterBox/Panel/VBox/AccentBar" unique_id=1975740342]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0, 0.639, 0.878, 1)
+
+[node name="M" type="ColorRect" parent="PauseOverlay/CenterBox/Panel/VBox/AccentBar" unique_id=292152435]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0.902, 0, 0.494, 1)
+
+[node name="Y" type="ColorRect" parent="PauseOverlay/CenterBox/Panel/VBox/AccentBar" unique_id=1139980087]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(1, 0.831, 0, 1)
+
+[node name="LevelKicker" type="Label" parent="PauseOverlay/CenterBox/Panel/VBox" unique_id=974973616]
+layout_mode = 2
+theme_type_variation = &"Eyebrow"
+text = "PAUSED  ·  LEVEL 01"
+
+[node name="LevelNameLabel" type="Label" parent="PauseOverlay/CenterBox/Panel/VBox" unique_id=2035574602]
+custom_minimum_size = Vector2(370, 0)
+layout_mode = 2
+theme_type_variation = &"HeaderLarge"
+theme_override_font_sizes/font_size = 24
+text = "Chromatic Divide"
+autowrap_mode = 2
+
+[node name="SessionRow" type="HBoxContainer" parent="PauseOverlay/CenterBox/Panel/VBox" unique_id=880145718]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SessionDot" type="ColorRect" parent="PauseOverlay/CenterBox/Panel/VBox/SessionRow" unique_id=17349960]
+custom_minimum_size = Vector2(8, 8)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0, 0.639, 0.878, 1)
+
+[node name="StatusLabel" type="Label" parent="PauseOverlay/CenterBox/Panel/VBox/SessionRow" unique_id=1191558479]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Eyebrow"
+theme_override_colors/font_color = Color(0.275, 0.267, 0.302, 1)
+text = "SOLO PREVIEW"
+
+[node name="ResetRuleHint" type="Label" parent="PauseOverlay/CenterBox/Panel/VBox" unique_id=279713658]
+custom_minimum_size = Vector2(370, 0)
+layout_mode = 2
+theme_type_variation = &"Caption"
+theme_override_font_sizes/font_size = 13
+text = "Die alone and only your colours reset. If you both die within 0.75 s, the whole level resets."
+autowrap_mode = 2
+
+[node name="HSeparator1" type="HSeparator" parent="PauseOverlay/CenterBox/Panel/VBox" unique_id=1052572106]
+layout_mode = 2
+
+[node name="ResumeButton" type="Button" parent="PauseOverlay/CenterBox/Panel/VBox" unique_id=1432470007]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+text = "RESUME"
+
+[node name="MenuRow" type="HBoxContainer" parent="PauseOverlay/CenterBox/Panel/VBox" unique_id=941841299]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ControlsButton" type="Button" parent="PauseOverlay/CenterBox/Panel/VBox/MenuRow" unique_id=2041266805]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Controls"
+
+[node name="SettingsButton" type="Button" parent="PauseOverlay/CenterBox/Panel/VBox/MenuRow" unique_id=757929928]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Settings"
+
+[node name="HSeparator2" type="HSeparator" parent="PauseOverlay/CenterBox/Panel/VBox" unique_id=92198811]
+layout_mode = 2
+
+[node name="MainMenuButton" type="Button" parent="PauseOverlay/CenterBox/Panel/VBox" unique_id=1418912354]
+layout_mode = 2
+theme_type_variation = &"GhostButton"
+text = "Leave to main menu"
+
+[node name="CompleteOverlay" type="ColorRect" parent="." unique_id=1752099731]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.086, 0.082, 0.102, 0.55)
+
+[node name="CenterBox" type="CenterContainer" parent="CompleteOverlay" unique_id=283472377]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="CompleteOverlay/CenterBox" unique_id=1157944042]
+custom_minimum_size = Vector2(460, 0)
+layout_mode = 2
+theme_type_variation = &"Card"
+
+[node name="VBox" type="VBoxContainer" parent="CompleteOverlay/CenterBox/Card" unique_id=1902423806]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="AccentBar" type="HBoxContainer" parent="CompleteOverlay/CenterBox/Card/VBox" unique_id=1693178354]
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="C" type="ColorRect" parent="CompleteOverlay/CenterBox/Card/VBox/AccentBar" unique_id=1936699795]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0, 0.639, 0.878, 1)
+
+[node name="M" type="ColorRect" parent="CompleteOverlay/CenterBox/Card/VBox/AccentBar" unique_id=395686448]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0.902, 0, 0.494, 1)
+
+[node name="Y" type="ColorRect" parent="CompleteOverlay/CenterBox/Card/VBox/AccentBar" unique_id=347246137]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(1, 0.831, 0, 1)
+
+[node name="LevelName" type="Label" parent="CompleteOverlay/CenterBox/Card/VBox" unique_id=1783841860]
+layout_mode = 2
+theme_type_variation = &"Eyebrow"
+text = "LEVEL 02  ·  COLOUR LOCK"
+
+[node name="Title" type="Label" parent="CompleteOverlay/CenterBox/Card/VBox" unique_id=28431123]
+layout_mode = 2
+theme_type_variation = &"HeaderLarge"
+theme_override_font_sizes/font_size = 34
+text = "Level Completed"
+
+[node name="Caption" type="Label" parent="CompleteOverlay/CenterBox/Card/VBox" unique_id=1271365468]
+layout_mode = 2
+theme_type_variation = &"Caption"
+theme_override_font_sizes/font_size = 13
+text = "Back to the main menu…"
+
+[node name="ControlsPanel" parent="." unique_id=49793880 instance=ExtResource("6_controls")]
+
+[node name="SettingsPanel" parent="." unique_id=1222851693 instance=ExtResource("2_settings")]

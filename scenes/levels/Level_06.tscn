@@ -1,0 +1,229 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/LevelBase.gd" id="1_level"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/OuterBlackBox.tscn" id="2_outer"]
+[ext_resource type="Script" path="res://scripts/SolidWhiteBlock.gd" id="3_white"]
+[ext_resource type="Script" path="res://scripts/ColorPlatform.gd" id="4_platform"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/BlackKillZone.tscn" id="5_black"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/ColoredObstacle.tscn" id="6_obstacle"]
+[ext_resource type="Script" path="res://scripts/GoalZone.gd" id="7_goal"]
+
+[sub_resource type="Environment" id="Environment_clean"]
+background_mode = 1
+background_color = Color(0.05, 0.05, 0.06, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.62
+
+[node name="Level_06" type="Node3D"]
+script = ExtResource("1_level")
+level_title = "COOLORS — Level 06: Chromatic Dropper"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_clean")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 14, 0)
+light_energy = 0.45
+shadow_enabled = true
+shadow_opacity = 0.22
+
+[node name="OuterBlackBox" parent="." instance=ExtResource("2_outer")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 44, 0)
+box_size = Vector3(54, 120, 54)
+
+[node name="Players" type="Node3D" parent="."]
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
+spawn_path = NodePath("../Players")
+
+[node name="Spawns" type="Node3D" parent="."]
+
+[node name="SpawnP1" type="Marker3D" parent="Spawns"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -7.4, 80.05, -1.2)
+
+[node name="SpawnP2" type="Marker3D" parent="Spawns"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -7.4, 80.05, 1.2)
+
+[node name="Architecture" type="Node3D" parent="."]
+
+[node name="StartLedge" type="StaticBody3D" parent="Architecture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 79.5, 0)
+collision_mask = 0
+script = ExtResource("3_white")
+block_size = Vector3(6.8, 1, 7)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="FinishFloor" type="StaticBody3D" parent="Architecture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+collision_mask = 0
+script = ExtResource("3_white")
+block_size = Vector3(8, 1, 8)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="EastFunnelWall" type="StaticBody3D" parent="Architecture"]
+transform = Transform3D(0.996194, 0.087163, 0, -0.087163, 0.996194, 0, 0, 0, 1, 7.6172, 42.4651, 0)
+collision_mask = 0
+script = ExtResource("3_white")
+block_size = Vector3(0.8, 87.332, 24)
+tint_color = Color(0.94, 0.94, 0.96, 1)
+
+[node name="WestFunnelWall" type="StaticBody3D" parent="Architecture"]
+transform = Transform3D(0.996194, -0.087163, 0, 0.087163, 0.996194, 0, 0, 0, 1, -7.6172, 42.4651, 0)
+collision_mask = 0
+script = ExtResource("3_white")
+block_size = Vector3(0.8, 87.332, 24)
+tint_color = Color(0.94, 0.94, 0.96, 1)
+
+[node name="SouthFunnelWall" type="StaticBody3D" parent="Architecture"]
+transform = Transform3D(1, 0, 0, 0, 0.996194, -0.087163, 0, 0.087163, 0.996194, 0, 42.4651, 7.6172)
+collision_mask = 0
+script = ExtResource("3_white")
+block_size = Vector3(24, 87.332, 0.8)
+tint_color = Color(0.94, 0.94, 0.96, 1)
+
+[node name="NorthFunnelWall" type="StaticBody3D" parent="Architecture"]
+transform = Transform3D(1, 0, 0, 0, 0.996194, 0.087163, 0, -0.087163, 0.996194, 0, 42.4651, -7.6172)
+collision_mask = 0
+script = ExtResource("3_white")
+block_size = Vector3(24, 87.332, 0.8)
+tint_color = Color(0.94, 0.94, 0.96, 1)
+
+[node name="PuzzleElements" type="Node3D" parent="."]
+
+[node name="Platforms" type="Node3D" parent="PuzzleElements"]
+
+[node name="Platform01_Yellow" type="StaticBody3D" parent="PuzzleElements/Platforms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 72.65, -4)
+script = ExtResource("4_platform")
+cmy = Vector3i(0, 0, 3)
+size = Vector3(5, 0.7, 5)
+
+[node name="Platform02_Orange" type="StaticBody3D" parent="PuzzleElements/Platforms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 65.15, 4.2)
+script = ExtResource("4_platform")
+cmy = Vector3i(0, 1, 3)
+size = Vector3(4.8, 0.7, 4.8)
+
+[node name="Platform03_Red" type="StaticBody3D" parent="PuzzleElements/Platforms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 57.65, 4)
+script = ExtResource("4_platform")
+cmy = Vector3i(0, 3, 3)
+size = Vector3(4.8, 0.7, 4.8)
+
+[node name="Platform04_MidWhite" type="StaticBody3D" parent="PuzzleElements/Platforms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, 50.15, -3.8)
+collision_mask = 0
+script = ExtResource("3_white")
+block_size = Vector3(4.6, 0.7, 4.6)
+tint_color = Color(0.98, 0.98, 0.99, 1)
+
+[node name="Platform05_Magenta" type="StaticBody3D" parent="PuzzleElements/Platforms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, 42.65, -3)
+script = ExtResource("4_platform")
+cmy = Vector3i(0, 3, 0)
+size = Vector3(4.4, 0.7, 4.4)
+
+[node name="Platform06_Purple" type="StaticBody3D" parent="PuzzleElements/Platforms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 35.15, 2.6)
+script = ExtResource("4_platform")
+cmy = Vector3i(1, 3, 0)
+size = Vector3(4.2, 0.7, 4.2)
+
+[node name="Platform07_Blue" type="StaticBody3D" parent="PuzzleElements/Platforms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 27.65, 2.4)
+script = ExtResource("4_platform")
+cmy = Vector3i(3, 3, 0)
+size = Vector3(4, 0.7, 4)
+
+[node name="Platform08_Cyan" type="StaticBody3D" parent="PuzzleElements/Platforms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1, 20.15, -2.1)
+script = ExtResource("4_platform")
+cmy = Vector3i(2, 0, 0)
+size = Vector3(3.8, 0.7, 3.8)
+
+[node name="Platform09_Lime" type="StaticBody3D" parent="PuzzleElements/Platforms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 12.65, -1.8)
+script = ExtResource("4_platform")
+cmy = Vector3i(2, 0, 3)
+size = Vector3(3.4, 0.7, 3.4)
+
+[node name="BlackBarriers" type="Node3D" parent="PuzzleElements"]
+
+[node name="BlackBarrier01_UpperWest" parent="PuzzleElements/BlackBarriers" instance=ExtResource("5_black")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 69.5, 2.4)
+zone_size = Vector3(4.2, 0.8, 3.2)
+kill_reason = "Black Dropper Barrier"
+
+[node name="BlackBarrier02_UpperCenter" parent="PuzzleElements/BlackBarriers" instance=ExtResource("5_black")]
+transform = Transform3D(0.996195, 0.087156, 0, -0.087156, 0.996195, 0, 0, 0, 1, -0.8, 61.5, -4)
+zone_size = Vector3(4.4, 0.8, 2.8)
+kill_reason = "Black Dropper Barrier"
+
+[node name="BlackBarrier03_MidEast" parent="PuzzleElements/BlackBarriers" instance=ExtResource("5_black")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 53.5, 4)
+zone_size = Vector3(4.8, 0.8, 3.2)
+kill_reason = "Black Dropper Barrier"
+
+[node name="BlackBarrier04_CenterAntiCheese" parent="PuzzleElements/BlackBarriers" instance=ExtResource("5_black")]
+transform = Transform3D(0.996195, -0.087156, 0, 0.087156, 0.996195, 0, 0, 0, 1, 0, 46.5, 0.75)
+zone_size = Vector3(3.4, 0.8, 2.9)
+kill_reason = "Black Dropper Barrier"
+
+[node name="BlackBarrier05_MidWest" parent="PuzzleElements/BlackBarriers" instance=ExtResource("5_black")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 39, 2.8)
+zone_size = Vector3(4.4, 0.8, 3)
+kill_reason = "Black Dropper Barrier"
+
+[node name="BlackBarrier06_LowerNorth" parent="PuzzleElements/BlackBarriers" instance=ExtResource("5_black")]
+transform = Transform3D(0.996195, 0.087156, 0, -0.087156, 0.996195, 0, 0, 0, 1, 0.4, 31.5, -3.2)
+zone_size = Vector3(4.2, 0.8, 2.6)
+kill_reason = "Black Dropper Barrier"
+
+[node name="BlackBarrier07_LowerEast" parent="PuzzleElements/BlackBarriers" instance=ExtResource("5_black")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 24, 2.4)
+zone_size = Vector3(3.8, 0.8, 3)
+kill_reason = "Black Dropper Barrier"
+
+[node name="BlackBarrier08_FinalSouth" parent="PuzzleElements/BlackBarriers" instance=ExtResource("5_black")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.5, 2.7)
+zone_size = Vector3(7.4, 0.8, 2.2)
+kill_reason = "Black Dropper Barrier"
+
+[node name="BlackBarrier09_FinalWest" parent="PuzzleElements/BlackBarriers" instance=ExtResource("5_black")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7, 8.5, -0.8)
+zone_size = Vector3(2.2, 0.8, 4.8)
+kill_reason = "Black Dropper Barrier"
+
+[node name="FinalGreenPlatform" type="Node3D" parent="PuzzleElements"]
+
+[node name="FinalGreen_West" parent="PuzzleElements/FinalGreenPlatform" instance=ExtResource("6_obstacle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5375, 4, 0)
+cmy_color = Vector3i(3, 0, 3)
+obstacle_size = Vector3(3.725, 0.8, 8.8)
+show_cmy_label = false
+
+[node name="FinalGreen_East" parent="PuzzleElements/FinalGreenPlatform" instance=ExtResource("6_obstacle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5375, 4, 0)
+cmy_color = Vector3i(3, 0, 3)
+obstacle_size = Vector3(3.725, 0.8, 8.8)
+show_cmy_label = false
+
+[node name="FinalGreen_North" parent="PuzzleElements/FinalGreenPlatform" instance=ExtResource("6_obstacle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -2.5375)
+cmy_color = Vector3i(3, 0, 3)
+obstacle_size = Vector3(1.35, 0.8, 3.725)
+show_cmy_label = false
+
+[node name="FinalGreen_South" parent="PuzzleElements/FinalGreenPlatform" instance=ExtResource("6_obstacle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 2.5375)
+cmy_color = Vector3i(3, 0, 3)
+obstacle_size = Vector3(1.35, 0.8, 3.725)
+show_cmy_label = false
+
+[node name="GoalZone" type="Node3D" parent="PuzzleElements"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+script = ExtResource("7_goal")
+pad_size = Vector3(6.8, 0.2, 6.8)
+victory_message = "LEVEL 06 COMPLETE! Both players conquered the Chromatic Dropper!"
+solid = true

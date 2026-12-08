@@ -1,0 +1,675 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/LevelBase.gd" id="1_tylss"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/OuterBlackBox.tscn" id="2_3e2mo"]
+[ext_resource type="Script" path="res://scripts/OuterBlackBox.gd" id="3_dn1an"]
+[ext_resource type="Script" path="res://scripts/SolidWhiteBlock.gd" id="4_y4fcd"]
+[ext_resource type="Script" path="res://scripts/ColorLock.gd" id="5_qrwky"]
+[ext_resource type="Script" path="res://scripts/ResetPlate.gd" id="6_bh6y1"]
+[ext_resource type="Script" path="res://scripts/LevelSign.gd" id="7_fcxuc"]
+[ext_resource type="Script" path="res://scripts/GoalZone.gd" id="8_m4rvq"]
+
+[sub_resource type="Environment" id="Environment_itf7o"]
+background_mode = 1
+background_color = Color(0.05, 0.05, 0.06, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.62
+
+[node name="Level_04" type="Node3D" unique_id=1054177245]
+script = ExtResource("1_tylss")
+level_title = "COOLORS — Level 04: Colour Lock: Hard"
+fine_color_mode = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1108500189]
+environment = SubResource("Environment_itf7o")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=556405386]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 14, 0)
+light_energy = 0.45
+shadow_enabled = true
+shadow_opacity = 0.22
+
+[node name="OuterBlackBox" type="Node3D" parent="." unique_id=1748169870 instance=ExtResource("2_3e2mo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 6, -32)
+script = ExtResource("3_dn1an")
+box_size = Vector3(44, 20, 80)
+
+[node name="Players" type="Node3D" parent="." unique_id=1766494536]
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=1564057740]
+spawn_path = NodePath("../Players")
+
+[node name="Spawns" type="Node3D" parent="." unique_id=1018231134]
+
+[node name="SpawnP1" type="Marker3D" parent="Spawns" unique_id=2141480486]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0.05, 0.6)
+
+[node name="SpawnP2" type="Marker3D" parent="Spawns" unique_id=873690854]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0.05, 0.6)
+
+[node name="Architecture" type="Node3D" parent="." unique_id=217444206]
+
+[node name="Floor" type="StaticBody3D" parent="Architecture" unique_id=774967423]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -0.5, -32)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(36, 1, 72)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Walls" type="Node3D" parent="Architecture" unique_id=1321789666]
+
+[node name="Wall0" type="StaticBody3D" parent="Architecture/Walls" unique_id=323309060]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 2, -2)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(4.5, 4, 0.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall1" type="StaticBody3D" parent="Architecture/Walls" unique_id=1913223924]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 2, 2)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(4.5, 4, 0.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall2" type="StaticBody3D" parent="Architecture/Walls" unique_id=1055530905]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2, 0)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(0.5, 4, 4.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall3" type="StaticBody3D" parent="Architecture/Walls" unique_id=83988783]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 2)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(4.5, 4, 0.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall4" type="StaticBody3D" parent="Architecture/Walls" unique_id=226976618]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 2, -2)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(4.5, 4, 0.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall5" type="StaticBody3D" parent="Architecture/Walls" unique_id=611528933]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 2, 2)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(4.5, 4, 0.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall6" type="StaticBody3D" parent="Architecture/Walls" unique_id=1098811325]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2, 0)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(0.5, 4, 4.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall7" type="StaticBody3D" parent="Architecture/Walls" unique_id=380320188]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2, -4)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(0.5, 4, 4.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall8" type="StaticBody3D" parent="Architecture/Walls" unique_id=560188962]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2, -4)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(0.5, 4, 4.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall9" type="StaticBody3D" parent="Architecture/Walls" unique_id=123147709]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2, -8)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(0.5, 4, 4.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall10" type="StaticBody3D" parent="Architecture/Walls" unique_id=1718239084]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2, -8)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(0.5, 4, 4.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall11" type="StaticBody3D" parent="Architecture/Walls" unique_id=40544652]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2, -12)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(0.5, 4, 4.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall12" type="StaticBody3D" parent="Architecture/Walls" unique_id=1391185194]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -18)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(4.5, 4, 0.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall13" type="StaticBody3D" parent="Architecture/Walls" unique_id=33346211]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2, -16)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(0.5, 4, 4.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall14" type="StaticBody3D" parent="Architecture/Walls" unique_id=1546210566]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 2, -18)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(4.5, 4, 0.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall15" type="StaticBody3D" parent="Architecture/Walls" unique_id=1178483395]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 2, -14)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(4.5, 4, 0.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall16" type="StaticBody3D" parent="Architecture/Walls" unique_id=2030114347]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 2, -14)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(4.5, 4, 0.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall17" type="StaticBody3D" parent="Architecture/Walls" unique_id=722555872]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 2, -16)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(0.5, 4, 4.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall18" type="StaticBody3D" parent="Architecture/Walls" unique_id=628488268]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 2, -20)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(0.5, 4, 4.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall19" type="StaticBody3D" parent="Architecture/Walls" unique_id=2116669248]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2, -20)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(0.5, 4, 4.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall20" type="StaticBody3D" parent="Architecture/Walls" unique_id=515230683]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2, -24)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(0.5, 4, 4.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall21" type="StaticBody3D" parent="Architecture/Walls" unique_id=597012249]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 2, -30)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(4.5, 4, 0.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall22" type="StaticBody3D" parent="Architecture/Walls" unique_id=558095562]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 2, -28)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(0.5, 4, 4.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall23" type="StaticBody3D" parent="Architecture/Walls" unique_id=1642278019]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 2, -30)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(4.5, 4, 0.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall24" type="StaticBody3D" parent="Architecture/Walls" unique_id=496121234]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 2, -26)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(4.5, 4, 0.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall25" type="StaticBody3D" parent="Architecture/Walls" unique_id=335239259]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -30)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(4.5, 4, 0.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall26" type="StaticBody3D" parent="Architecture/Walls" unique_id=692147277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -26)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(4.5, 4, 0.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall27" type="StaticBody3D" parent="Architecture/Walls" unique_id=921989385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 2, -26)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(4.5, 4, 0.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall28" type="StaticBody3D" parent="Architecture/Walls" unique_id=1068370696]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2, -28)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(0.5, 4, 4.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall29" type="StaticBody3D" parent="Architecture/Walls" unique_id=638599163]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2, -32)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(0.5, 4, 4.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall30" type="StaticBody3D" parent="Architecture/Walls" unique_id=2133480937]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2, -32)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(0.5, 4, 4.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall31" type="StaticBody3D" parent="Architecture/Walls" unique_id=821986455]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2, -36)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(0.5, 4, 4.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall32" type="StaticBody3D" parent="Architecture/Walls" unique_id=196964029]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 2, -42)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(4.5, 4, 0.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall33" type="StaticBody3D" parent="Architecture/Walls" unique_id=643233765]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2, -40)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(0.5, 4, 4.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall34" type="StaticBody3D" parent="Architecture/Walls" unique_id=997815941]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -42)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(4.5, 4, 0.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall35" type="StaticBody3D" parent="Architecture/Walls" unique_id=360675772]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -38)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(4.5, 4, 0.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall36" type="StaticBody3D" parent="Architecture/Walls" unique_id=571424955]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 2, -38)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(4.5, 4, 0.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall37" type="StaticBody3D" parent="Architecture/Walls" unique_id=1023403738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2, -40)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(0.5, 4, 4.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall38" type="StaticBody3D" parent="Architecture/Walls" unique_id=758666381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2, -44)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(0.5, 4, 4.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall39" type="StaticBody3D" parent="Architecture/Walls" unique_id=1869135740]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2, -44)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(0.5, 4, 4.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall40" type="StaticBody3D" parent="Architecture/Walls" unique_id=1279275969]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2, -48)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(0.5, 4, 4.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall41" type="StaticBody3D" parent="Architecture/Walls" unique_id=998247761]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2, -52)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(0.5, 4, 4.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall42" type="StaticBody3D" parent="Architecture/Walls" unique_id=79567678]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2, -52)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(0.5, 4, 4.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall43" type="StaticBody3D" parent="Architecture/Walls" unique_id=762046592]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2, -56)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(0.5, 4, 4.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall44" type="StaticBody3D" parent="Architecture/Walls" unique_id=229496664]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2, -56)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(0.5, 4, 4.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall45" type="StaticBody3D" parent="Architecture/Walls" unique_id=1804105481]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -58)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(4.5, 4, 0.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall46" type="StaticBody3D" parent="Architecture/Walls" unique_id=916714294]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2, -60)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(0.5, 4, 4.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall47" type="StaticBody3D" parent="Architecture/Walls" unique_id=1691323692]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 2, -58)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(4.5, 4, 0.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall48" type="StaticBody3D" parent="Architecture/Walls" unique_id=1124763174]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 2, -60)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(0.5, 4, 4.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall49" type="StaticBody3D" parent="Architecture/Walls" unique_id=1099360404]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -66)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(4.5, 4, 0.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall50" type="StaticBody3D" parent="Architecture/Walls" unique_id=758372818]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2, -64)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(0.5, 4, 4.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall51" type="StaticBody3D" parent="Architecture/Walls" unique_id=594905485]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 2, -66)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(4.5, 4, 0.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall52" type="StaticBody3D" parent="Architecture/Walls" unique_id=1684444081]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 2, -66)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(4.5, 4, 0.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall53" type="StaticBody3D" parent="Architecture/Walls" unique_id=331066200]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 2, -64)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(0.5, 4, 4.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall54" type="StaticBody3D" parent="Architecture/Walls" unique_id=931219680]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 2, -14)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(4.5, 4, 0.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall55" type="StaticBody3D" parent="Architecture/Walls" unique_id=158678450]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 2, -10)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(4.5, 4, 0.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall56" type="StaticBody3D" parent="Architecture/Walls" unique_id=1849890569]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 2, -14)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(4.5, 4, 0.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall57" type="StaticBody3D" parent="Architecture/Walls" unique_id=268841172]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 2, -12)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(0.5, 4, 4.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall58" type="StaticBody3D" parent="Architecture/Walls" unique_id=475166536]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 2, -6)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(4.5, 4, 0.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall59" type="StaticBody3D" parent="Architecture/Walls" unique_id=903777038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2, -8)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(0.5, 4, 4.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall60" type="StaticBody3D" parent="Architecture/Walls" unique_id=1137473618]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 2, -8)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(0.5, 4, 4.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall61" type="StaticBody3D" parent="Architecture/Walls" unique_id=2084885958]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 2, -26)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(4.5, 4, 0.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall62" type="StaticBody3D" parent="Architecture/Walls" unique_id=529955161]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 2, -22)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(4.5, 4, 0.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall63" type="StaticBody3D" parent="Architecture/Walls" unique_id=1280315638]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 2, -22)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(4.5, 4, 0.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall64" type="StaticBody3D" parent="Architecture/Walls" unique_id=371167430]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 2, -24)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(0.5, 4, 4.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall65" type="StaticBody3D" parent="Architecture/Walls" unique_id=1767326037]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 2, -30)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(4.5, 4, 0.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall66" type="StaticBody3D" parent="Architecture/Walls" unique_id=1173203345]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 2, -28)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(0.5, 4, 4.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall67" type="StaticBody3D" parent="Architecture/Walls" unique_id=1491453590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 2, -28)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(0.5, 4, 4.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall68" type="StaticBody3D" parent="Architecture/Walls" unique_id=1311254852]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 2, -38)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(4.5, 4, 0.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall69" type="StaticBody3D" parent="Architecture/Walls" unique_id=574988871]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 2, -34)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(4.5, 4, 0.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall70" type="StaticBody3D" parent="Architecture/Walls" unique_id=915743429]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 2, -34)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(4.5, 4, 0.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall71" type="StaticBody3D" parent="Architecture/Walls" unique_id=151326773]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 2, -36)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(0.5, 4, 4.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall72" type="StaticBody3D" parent="Architecture/Walls" unique_id=512672246]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 2, -42)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(4.5, 4, 0.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall73" type="StaticBody3D" parent="Architecture/Walls" unique_id=522493937]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 2, -40)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(0.5, 4, 4.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall74" type="StaticBody3D" parent="Architecture/Walls" unique_id=1056304476]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 2, -40)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(0.5, 4, 4.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall75" type="StaticBody3D" parent="Architecture/Walls" unique_id=214431334]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 2, -50)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(4.5, 4, 0.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall76" type="StaticBody3D" parent="Architecture/Walls" unique_id=845295937]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 2, -46)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(4.5, 4, 0.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall77" type="StaticBody3D" parent="Architecture/Walls" unique_id=1486690755]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 2, -50)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(4.5, 4, 0.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall78" type="StaticBody3D" parent="Architecture/Walls" unique_id=878427120]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 2, -48)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(0.5, 4, 4.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall79" type="StaticBody3D" parent="Architecture/Walls" unique_id=297113436]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 2, -42)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(4.5, 4, 0.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall80" type="StaticBody3D" parent="Architecture/Walls" unique_id=6141654]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 2, -44)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(0.5, 4, 4.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Wall81" type="StaticBody3D" parent="Architecture/Walls" unique_id=1144226990]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 2, -44)
+script = ExtResource("4_y4fcd")
+block_size = Vector3(0.5, 4, 4.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="Locks" type="Node3D" parent="." unique_id=1059386583]
+
+[node name="Lock1" type="Node3D" parent="Locks" unique_id=1927222551]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
+script = ExtResource("5_qrwky")
+target_cmy = Vector3i(170, 0, 0)
+fine = true
+opening_width = 3.5
+
+[node name="ResetPlate1" type="Node3D" parent="Locks" unique_id=2033767574]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6.3)
+script = ExtResource("6_bh6y1")
+target = NodePath("../Lock1")
+
+[node name="Lock2" type="Node3D" parent="Locks" unique_id=1864273681]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -20)
+script = ExtResource("5_qrwky")
+target_cmy = Vector3i(0, 0, 110)
+fine = true
+opening_width = 3.5
+
+[node name="ResetPlate2" type="Node3D" parent="Locks" unique_id=830997225]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -18.3)
+script = ExtResource("6_bh6y1")
+target = NodePath("../Lock2")
+
+[node name="Lock3" type="Node3D" parent="Locks" unique_id=261194138]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -32)
+script = ExtResource("5_qrwky")
+target_cmy = Vector3i(220, 0, 140)
+fine = true
+opening_width = 3.5
+
+[node name="ResetPlate3" type="Node3D" parent="Locks" unique_id=609990587]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -30.3)
+script = ExtResource("6_bh6y1")
+target = NodePath("../Lock3")
+
+[node name="Lock4" type="Node3D" parent="Locks" unique_id=1381335545]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -44)
+script = ExtResource("5_qrwky")
+target_cmy = Vector3i(0, 120, 200)
+fine = true
+opening_width = 3.5
+
+[node name="ResetPlate4" type="Node3D" parent="Locks" unique_id=1699359725]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -42.3)
+script = ExtResource("6_bh6y1")
+target = NodePath("../Lock4")
+
+[node name="Lock5" type="Node3D" parent="Locks" unique_id=1885545289]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -56)
+script = ExtResource("5_qrwky")
+target_cmy = Vector3i(90, 150, 230)
+fine = true
+opening_width = 3.5
+
+[node name="ResetPlate5" type="Node3D" parent="Locks" unique_id=1584849014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -54.3)
+script = ExtResource("6_bh6y1")
+target = NodePath("../Lock5")
+
+[node name="Hints" type="Node3D" parent="." unique_id=881396161]
+
+[node name="Hint1" type="Node3D" parent="Hints" unique_id=294975372]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -8, 1, -6.31)
+script = ExtResource("7_fcxuc")
+eyebrow = "DEAD END  ·  HINT"
+title = "Mint, roughly"
+body = "Cyan high (about 200–240), yellow in the middle (about 110–170)."
+recipe = PackedInt32Array(210, 0, 0, 0, 0, 150, 210, 0, 150)
+fine_recipe = true
+board_size = Vector2(3, 1.5)
+freestanding = false
+
+[node name="Hint2" type="Node3D" parent="Hints" unique_id=979720407]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 1, -29.69)
+script = ExtResource("7_fcxuc")
+eyebrow = "DEAD END  ·  HINT"
+title = "Something orange"
+body = "Magenta around half (about 90–150), yellow strong (about 180–230)."
+recipe = PackedInt32Array(0, 130, 0, 0, 0, 190, 0, 130, 190)
+fine_recipe = true
+board_size = Vector2(3, 1.5)
+freestanding = false
+
+[node name="Hint3" type="Node3D" parent="Hints" unique_id=385087151]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 1, -41.69)
+script = ExtResource("7_fcxuc")
+eyebrow = "DEAD END  ·  HINT"
+title = "Earthy brown"
+body = "All three: cyan low (60–120), magenta mid (120–180), yellow high (210–250)."
+recipe = PackedInt32Array(80, 0, 0, 0, 160, 0, 0, 0, 225, 80, 160, 225)
+fine_recipe = true
+board_size = Vector2(3, 1.5)
+freestanding = false
+
+[node name="Hint4" type="Node3D" parent="Hints" unique_id=1063589744]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 12, 1, -42.31)
+script = ExtResource("7_fcxuc")
+eyebrow = "DEAD END  ·  HINT"
+title = "Creep up on it"
+body = "Inks only add up. Climb from below with the wheel (Shift for single steps); if the door says too much, reset."
+recipe = PackedInt32Array()
+fine_recipe = true
+board_size = Vector2(3, 1.5)
+freestanding = false
+
+[node name="IntroSign" type="Node3D" parent="." unique_id=1869664169]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.9, -1.69)
+script = ExtResource("7_fcxuc")
+eyebrow = "LEVEL 04"
+title = "Colour Lock: Hard"
+body = "Same maze, finer inks: every channel runs 0–255. Wheel ±5, Shift + wheel ±1, R +1. Within ±10 of the swatch counts as a match."
+recipe = PackedInt32Array()
+fine_recipe = true
+board_size = Vector2(3.2, 1.5)
+freestanding = false
+
+[node name="GoalZone" type="Node3D" parent="." unique_id=474894651]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.1, -62)
+script = ExtResource("8_m4rvq")
+pad_size = Vector3(7, 0.2, 5)

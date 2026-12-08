@@ -1,0 +1,365 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/MainMenu.gd" id="1_menu"]
+[ext_resource type="PackedScene" path="res://scenes/ui/SettingsPanel.tscn" id="2_settings"]
+[ext_resource type="Shader" path="res://shaders/menu_background.gdshader" id="3_bg"]
+[ext_resource type="Script" path="res://scripts/ui/PrintMarks.gd" id="4_marks"]
+[ext_resource type="Script" path="res://scripts/ui/OverprintLogo.gd" id="5_logo"]
+[ext_resource type="Script" path="res://scripts/ui/InkMenuItem.gd" id="6_item"]
+[ext_resource type="Script" path="res://scripts/ui/ColorStrip.gd" id="7_strip"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bg"]
+shader = ExtResource("3_bg")
+shader_parameter/intro = 1.0
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="Background" type="ColorRect" parent="."]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_bg")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.949, 0.933, 0.902, 1)
+
+[node name="PrintMarks" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("4_marks")
+
+[node name="Layout" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 78
+theme_override_constants/margin_top = 60
+theme_override_constants/margin_right = 78
+theme_override_constants/margin_bottom = 46
+
+[node name="Columns" type="HBoxContainer" parent="Layout"]
+layout_mode = 2
+theme_override_constants/separation = 36
+
+[node name="Left" type="VBoxContainer" parent="Layout/Columns"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="Eyebrow" type="Label" parent="Layout/Columns/Left"]
+layout_mode = 2
+theme_type_variation = &"Eyebrow"
+text = "SUBTRACTIVE COLOUR  ·  CO-OP PUZZLE FOR TWO"
+
+[node name="Logo" type="Control" parent="Layout/Columns/Left"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+script = ExtResource("5_logo")
+font_size = 80
+
+[node name="Tagline" type="Label" parent="Layout/Columns/Left"]
+layout_mode = 2
+theme_type_variation = &"Caption"
+theme_override_font_sizes/font_size = 16
+text = "Paint your partner with light. Match a wall's colour to walk
+through it — and never let all three inks meet."
+
+[node name="Spacer" type="Control" parent="Layout/Columns/Left"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Menu" type="VBoxContainer" parent="Layout/Columns/Left"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="SoloButton" type="Button" parent="Layout/Columns/Left/Menu"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_type_variation = &"MenuItem"
+script = ExtResource("6_item")
+index_text = "01"
+title = "Play Solo"
+caption = "Preview a level on your own"
+accent = Color(0, 0.639, 0.878, 1)
+
+[node name="HostButton" type="Button" parent="Layout/Columns/Left/Menu"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_type_variation = &"MenuItem"
+script = ExtResource("6_item")
+index_text = "02"
+title = "Host Co-op"
+caption = "Open a LAN room for a partner"
+accent = Color(0.902, 0, 0.494, 1)
+
+[node name="JoinButton" type="Button" parent="Layout/Columns/Left/Menu"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_type_variation = &"MenuItem"
+script = ExtResource("6_item")
+index_text = "03"
+title = "Join Co-op"
+caption = "Connect to a partner's room"
+accent = Color(1, 0.831, 0, 1)
+
+[node name="SettingsButton" type="Button" parent="Layout/Columns/Left/Menu"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_type_variation = &"MenuItem"
+script = ExtResource("6_item")
+index_text = "04"
+title = "Settings"
+caption = "Mouse, field of view, hints"
+accent = Color(0.839, 0.808, 0.749, 1)
+
+[node name="QuitButton" type="Button" parent="Layout/Columns/Left/Menu"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_type_variation = &"MenuItem"
+script = ExtResource("6_item")
+index_text = "05"
+title = "Quit"
+caption = "See you on the next print run"
+accent = Color(0.839, 0.808, 0.749, 1)
+
+[node name="Fill" type="Control" parent="Layout/Columns/Left"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="Footer" type="VBoxContainer" parent="Layout/Columns/Left"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="LanIpLabel" type="Label" parent="Layout/Columns/Left/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Eyebrow"
+text = "LAN  127.0.0.1  ·  PORT 7777"
+
+[node name="KeysHint" type="Label" parent="Layout/Columns/Left/Footer"]
+layout_mode = 2
+theme_type_variation = &"Eyebrow"
+theme_override_colors/font_color = Color(0.529, 0.514, 0.549, 0.7)
+text = "↑↓ SELECT  ·  ENTER CONFIRM  ·  ESC BACK"
+
+[node name="Right" type="VBoxContainer" parent="Layout/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="CardArea" type="CenterContainer" parent="Layout/Columns/Right"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="SetupCard" type="PanelContainer" parent="Layout/Columns/Right/CardArea"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(430, 0)
+layout_mode = 2
+theme_type_variation = &"Card"
+
+[node name="VBox" type="VBoxContainer" parent="Layout/Columns/Right/CardArea/SetupCard"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="AccentBar" type="ColorRect" parent="Layout/Columns/Right/CardArea/SetupCard/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+color = Color(0.902, 0, 0.494, 1)
+
+[node name="HeaderRow" type="HBoxContainer" parent="Layout/Columns/Right/CardArea/SetupCard/VBox"]
+layout_mode = 2
+
+[node name="ModeEyebrow" type="Label" parent="Layout/Columns/Right/CardArea/SetupCard/VBox/HeaderRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Eyebrow"
+text = "02 — HOST CO-OP"
+
+[node name="BackButton" type="Button" parent="Layout/Columns/Right/CardArea/SetupCard/VBox/HeaderRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BackButton"
+text = "← BACK"
+
+[node name="CardTitle" type="Label" parent="Layout/Columns/Right/CardArea/SetupCard/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeaderLarge"
+theme_override_font_sizes/font_size = 24
+text = "Host a room"
+
+[node name="LevelSection" type="VBoxContainer" parent="Layout/Columns/Right/CardArea/SetupCard/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="LevelEyebrow" type="Label" parent="Layout/Columns/Right/CardArea/SetupCard/VBox/LevelSection"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Eyebrow"
+text = "CHOOSE A LEVEL"
+
+[node name="LevelDropdown" type="OptionButton" parent="Layout/Columns/Right/CardArea/SetupCard/VBox/LevelSection"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text_overrun_behavior = 3
+clip_text = true
+
+[node name="LevelCaption" type="Label" parent="Layout/Columns/Right/CardArea/SetupCard/VBox/LevelSection"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"Caption"
+theme_override_font_sizes/font_size = 13
+text = "Mechanic Showcase & QA Arena"
+
+[node name="HostSection" type="VBoxContainer" parent="Layout/Columns/Right/CardArea/SetupCard/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="AddressEyebrow" type="Label" parent="Layout/Columns/Right/CardArea/SetupCard/VBox/HostSection"]
+layout_mode = 2
+theme_type_variation = &"Eyebrow"
+text = "YOUR ADDRESS — SEND IT TO YOUR PARTNER"
+
+[node name="AddressRow" type="HBoxContainer" parent="Layout/Columns/Right/CardArea/SetupCard/VBox/HostSection"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="AddressLabel" type="Label" parent="Layout/Columns/Right/CardArea/SetupCard/VBox/HostSection/AddressRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"MonoValue"
+theme_override_font_sizes/font_size = 20
+text = "127.0.0.1"
+
+[node name="Colon" type="Label" parent="Layout/Columns/Right/CardArea/SetupCard/VBox/HostSection/AddressRow"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"MonoValue"
+theme_override_font_sizes/font_size = 20
+text = ":"
+
+[node name="HostPortInput" type="LineEdit" parent="Layout/Columns/Right/CardArea/SetupCard/VBox/HostSection/AddressRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(88, 0)
+layout_mode = 2
+tooltip_text = "Port to host on"
+text = "7777"
+placeholder_text = "7777"
+max_length = 5
+
+[node name="Fill" type="Control" parent="Layout/Columns/Right/CardArea/SetupCard/VBox/HostSection/AddressRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="CopyButton" type="Button" parent="Layout/Columns/Right/CardArea/SetupCard/VBox/HostSection/AddressRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BackButton"
+text = "COPY"
+
+[node name="NetSection" type="HBoxContainer" parent="Layout/Columns/Right/CardArea/SetupCard/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="IpColumn" type="VBoxContainer" parent="Layout/Columns/Right/CardArea/SetupCard/VBox/NetSection"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="IpEyebrow" type="Label" parent="Layout/Columns/Right/CardArea/SetupCard/VBox/NetSection/IpColumn"]
+layout_mode = 2
+theme_type_variation = &"Eyebrow"
+text = "HOST IP"
+
+[node name="IpInput" type="LineEdit" parent="Layout/Columns/Right/CardArea/SetupCard/VBox/NetSection/IpColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "127.0.0.1"
+placeholder_text = "192.168.0.12"
+
+[node name="PortColumn" type="VBoxContainer" parent="Layout/Columns/Right/CardArea/SetupCard/VBox/NetSection"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="PortEyebrow" type="Label" parent="Layout/Columns/Right/CardArea/SetupCard/VBox/NetSection/PortColumn"]
+layout_mode = 2
+theme_type_variation = &"Eyebrow"
+text = "PORT"
+
+[node name="PortInput" type="LineEdit" parent="Layout/Columns/Right/CardArea/SetupCard/VBox/NetSection/PortColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "7777"
+placeholder_text = "7777"
+max_length = 5
+
+[node name="StatusLabel" type="Label" parent="Layout/Columns/Right/CardArea/SetupCard/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(370, 0)
+layout_mode = 2
+theme_type_variation = &"Caption"
+theme_override_font_sizes/font_size = 13
+text = "Ready."
+autowrap_mode = 2
+
+[node name="StartButton" type="Button" parent="Layout/Columns/Right/CardArea/SetupCard/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+text = "OPEN ROOM"
+
+[node name="StripRow" type="HBoxContainer" parent="Layout/Columns/Right"]
+layout_mode = 2
+alignment = 2
+
+[node name="ColorStrip" type="Control" parent="Layout/Columns/Right/StripRow"]
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("7_strip")
+
+[node name="SettingsPanel" parent="." instance=ExtResource("2_settings")]
+unique_name_in_owner = true
+layout_mode = 1

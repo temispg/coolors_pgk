@@ -1,0 +1,311 @@
+[gd_scene format=3 uid="uid://kicpa31oi6vh"]
+
+[ext_resource type="Script" path="res://scripts/LevelBase.gd" id="1_level"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/OuterBlackBox.tscn" id="2_outer"]
+[ext_resource type="Script" path="res://scripts/SolidWhiteBlock.gd" id="3_white"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/BlackKillZone.tscn" id="4_black"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/ColoredObstacle.tscn" id="5_obstacle"]
+[ext_resource type="Script" path="res://scripts/ColorPlatform.gd" id="6_platform"]
+[ext_resource type="Script" path="res://scripts/GoalZone.gd" id="7_goal"]
+[ext_resource type="FontVariation" path="res://assets/fonts/display_black.tres" id="8_display"]
+
+[sub_resource type="Environment" id="Environment_clean"]
+background_mode = 1
+background_color = Color(0.05, 0.05, 0.06, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.62
+
+[sub_resource type="BoxMesh" id="BoxMesh_div1"]
+size = Vector3(0.47, 0.12, 4.5)
+
+[sub_resource type="StandardMaterial3D" id="Mat_mullion"]
+albedo_color = Color(0.96, 0.96, 0.97, 1)
+roughness = 0.95
+specular_mode = 2
+
+[sub_resource type="BoxMesh" id="BoxMesh_div2"]
+size = Vector3(0.47, 0.13, 4.5)
+
+[sub_resource type="StandardMaterial3D" id="Mat_beacon"]
+albedo_color = Color(0.98, 0.98, 0.99, 1)
+roughness = 0.85
+emission_enabled = true
+emission = Color(0.95, 0.95, 0.98, 1)
+emission_energy_multiplier = 0.45
+
+[sub_resource type="BoxMesh" id="BoxMesh_beacon_h"]
+size = Vector3(1.75, 0.14, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_beacon_v"]
+size = Vector3(0.14, 1.75, 0.14)
+
+[node name="Level_01" type="Node3D"]
+script = ExtResource("1_level")
+level_title = "COOLORS — Level 01: Chromatic Loop"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_clean")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 14, 0)
+light_energy = 0.45
+shadow_enabled = true
+shadow_opacity = 0.22
+
+[node name="OuterBlackBox" parent="." instance=ExtResource("2_outer")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -11)
+box_size = Vector3(56, 30, 64)
+
+[node name="Players" type="Node3D" parent="."]
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
+spawn_path = NodePath("../Players")
+
+[node name="Spawns" type="Node3D" parent="."]
+
+[node name="SpawnP1" type="Marker3D" parent="Spawns"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1.2, 0.05, 1)
+
+[node name="SpawnP2" type="Marker3D" parent="Spawns"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 1.2, 0.05, 1)
+
+[node name="Architecture" type="Node3D" parent="."]
+
+[node name="SpawnFloor" type="StaticBody3D" parent="Architecture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 2.5)
+collision_mask = 0
+script = ExtResource("3_white")
+block_size = Vector3(8, 1, 9)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="EastCorridorFloor" type="StaticBody3D" parent="Architecture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, -0.5, 0.25)
+collision_mask = 0
+script = ExtResource("3_white")
+block_size = Vector3(16, 1, 4.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="TopCorridorFloor" type="StaticBody3D" parent="Architecture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, -0.5, -26.25)
+collision_mask = 0
+script = ExtResource("3_white")
+block_size = Vector3(18, 1, 4.5)
+tint_color = Color(0.97, 0.97, 0.98, 1)
+
+[node name="SpawnWestWall" type="StaticBody3D" parent="Architecture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 2, 2.75)
+collision_mask = 0
+script = ExtResource("3_white")
+block_size = Vector3(0.5, 6, 9.5)
+tint_color = Color(0.94, 0.94, 0.96, 1)
+
+[node name="SpawnSouthWall" type="StaticBody3D" parent="Architecture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 7.25)
+collision_mask = 0
+script = ExtResource("3_white")
+block_size = Vector3(8, 6, 0.5)
+tint_color = Color(0.94, 0.94, 0.96, 1)
+
+[node name="SpawnEastSouthWall" type="StaticBody3D" parent="Architecture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.25, 2, 5)
+collision_mask = 0
+script = ExtResource("3_white")
+block_size = Vector3(0.5, 6, 5)
+tint_color = Color(0.94, 0.94, 0.96, 1)
+
+[node name="EastCorridorSouthWall" type="StaticBody3D" parent="Architecture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.25, 2, 2.75)
+collision_mask = 0
+script = ExtResource("3_white")
+block_size = Vector3(15.5, 6, 0.5)
+tint_color = Color(0.94, 0.94, 0.96, 1)
+
+[node name="EastCorridorNorthWall" type="StaticBody3D" parent="Architecture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 2, -2.25)
+collision_mask = 0
+script = ExtResource("3_white")
+block_size = Vector3(11, 6, 0.5)
+tint_color = Color(0.94, 0.94, 0.96, 1)
+
+[node name="PlatformWestWall" type="StaticBody3D" parent="Architecture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.25, 2, -13)
+collision_mask = 0
+script = ExtResource("3_white")
+block_size = Vector3(0.5, 6, 22)
+tint_color = Color(0.94, 0.94, 0.96, 1)
+
+[node name="OuterEastWall" type="StaticBody3D" parent="Architecture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.25, 2, -13)
+collision_mask = 0
+script = ExtResource("3_white")
+block_size = Vector3(0.5, 6, 32)
+tint_color = Color(0.94, 0.94, 0.96, 1)
+
+[node name="TopCorridorNorthWall" type="StaticBody3D" parent="Architecture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 2, -28.75)
+collision_mask = 0
+script = ExtResource("3_white")
+block_size = Vector3(18, 6, 0.5)
+tint_color = Color(0.94, 0.94, 0.96, 1)
+
+[node name="TopCorridorSouthWall" type="StaticBody3D" parent="Architecture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 2, -23.75)
+collision_mask = 0
+script = ExtResource("3_white")
+block_size = Vector3(13, 6, 0.5)
+tint_color = Color(0.94, 0.94, 0.96, 1)
+
+[node name="ThreeColorLintel" type="StaticBody3D" parent="Architecture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 3.6, -26.25)
+collision_mask = 0
+script = ExtResource("3_white")
+block_size = Vector3(0.5, 2.8, 4.5)
+tint_color = Color(0.94, 0.94, 0.96, 1)
+
+[node name="ThreeColorDivider1" type="MeshInstance3D" parent="Architecture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.6, -26.25)
+mesh = SubResource("BoxMesh_div1")
+material_override = SubResource("Mat_mullion")
+
+[node name="ThreeColorDivider2" type="MeshInstance3D" parent="Architecture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1.355, -26.25)
+mesh = SubResource("BoxMesh_div2")
+material_override = SubResource("Mat_mullion")
+
+[node name="PuzzleElements" type="Node3D" parent="."]
+
+[node name="HiLetters" type="Node3D" parent="PuzzleElements"]
+
+[node name="Hi_H_Left" parent="PuzzleElements/HiLetters" instance=ExtResource("4_black")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 1.25, 6.575)
+zone_size = Vector3(0.4, 2.5, 0.85)
+kill_reason = "Black 'Hi'"
+
+[node name="Hi_H_Right" parent="PuzzleElements/HiLetters" instance=ExtResource("4_black")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 1.25, 6.575)
+zone_size = Vector3(0.4, 2.5, 0.85)
+kill_reason = "Black 'Hi'"
+
+[node name="Hi_H_Bar" parent="PuzzleElements/HiLetters" instance=ExtResource("4_black")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 1.25, 6.575)
+zone_size = Vector3(0.9, 0.38, 0.85)
+kill_reason = "Black 'Hi'"
+
+[node name="Hi_i_Stem" parent="PuzzleElements/HiLetters" instance=ExtResource("4_black")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.15, 0.82, 6.575)
+zone_size = Vector3(0.4, 1.64, 0.85)
+kill_reason = "Black 'Hi'"
+
+[node name="Hi_i_Dot" parent="PuzzleElements/HiLetters" instance=ExtResource("4_black")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.15, 2.22, 6.575)
+zone_size = Vector3(0.44, 0.44, 0.85)
+kill_reason = "Black 'Hi'"
+
+[node name="Stage1_Cyan2Wall" parent="PuzzleElements" instance=ExtResource("5_obstacle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 2.5, 0.25)
+cmy_color = Vector3i(2, 0, 0)
+obstacle_size = Vector3(0.45, 5, 4.5)
+show_cmy_label = false
+
+[node name="Platforms" type="Node3D" parent="PuzzleElements"]
+
+[node name="Platform01_Yellow" type="StaticBody3D" parent="PuzzleElements/Platforms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.75, -0.2, -5.5)
+script = ExtResource("6_platform")
+cmy = Vector3i(0, 0, 3)
+size = Vector3(3.2, 0.4, 3)
+
+[node name="Platform02_Red" type="StaticBody3D" parent="PuzzleElements/Platforms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.75, -0.2, -10.5)
+script = ExtResource("6_platform")
+cmy = Vector3i(0, 3, 3)
+size = Vector3(3.2, 0.4, 3)
+
+[node name="Platform03_White" type="StaticBody3D" parent="PuzzleElements/Platforms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.75, -0.2, -15.5)
+collision_mask = 0
+script = ExtResource("3_white")
+block_size = Vector3(3.2, 0.4, 3)
+tint_color = Color(0.98, 0.98, 0.99, 1)
+
+[node name="Platform04_Green" type="StaticBody3D" parent="PuzzleElements/Platforms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.75, -0.2, -20.5)
+script = ExtResource("6_platform")
+cmy = Vector3i(3, 0, 3)
+size = Vector3(3.2, 0.4, 3)
+
+[node name="ThreeColorWall" type="Node3D" parent="PuzzleElements"]
+
+[node name="ThreeColor_LegsCyan" parent="PuzzleElements/ThreeColorWall" instance=ExtResource("5_obstacle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.27, -26.25)
+cmy_color = Vector3i(3, 0, 0)
+obstacle_size = Vector3(0.45, 0.54, 4.5)
+show_cmy_label = false
+
+[node name="ThreeColor_TorsoMagenta" parent="PuzzleElements/ThreeColorWall" instance=ExtResource("5_obstacle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.975, -26.25)
+cmy_color = Vector3i(0, 3, 0)
+obstacle_size = Vector3(0.45, 0.63, 4.5)
+show_cmy_label = false
+
+[node name="ThreeColor_HeadYellow" parent="PuzzleElements/ThreeColorWall" instance=ExtResource("5_obstacle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1.81, -26.25)
+cmy_color = Vector3i(0, 0, 3)
+obstacle_size = Vector3(0.45, 0.78, 4.5)
+show_cmy_label = false
+
+[node name="GoalZone" type="Node3D" parent="PuzzleElements"]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, -0.5, -0.13, -26.25)
+script = ExtResource("7_goal")
+pad_size = Vector3(4.6, 0.3, 4.6)
+victory_message = "LEVEL 01 COMPLETE! Both players mastered Chromatic Loop!"
+solid = true
+required_players = 2
+
+[node name="FinishDiamondBeacon" type="Node3D" parent="PuzzleElements"]
+transform = Transform3D(0.707107, -0.707107, 0, 0.707107, 0.707107, 0, 0, 0, 1, -0.5, 3.85, -26.25)
+
+[node name="BarTop" type="MeshInstance3D" parent="PuzzleElements/FinishDiamondBeacon"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.805, 0)
+mesh = SubResource("BoxMesh_beacon_h")
+material_override = SubResource("Mat_beacon")
+
+[node name="BarBottom" type="MeshInstance3D" parent="PuzzleElements/FinishDiamondBeacon"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.805, 0)
+mesh = SubResource("BoxMesh_beacon_h")
+material_override = SubResource("Mat_beacon")
+
+[node name="BarLeft" type="MeshInstance3D" parent="PuzzleElements/FinishDiamondBeacon"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.805, 0, 0)
+mesh = SubResource("BoxMesh_beacon_v")
+material_override = SubResource("Mat_beacon")
+
+[node name="BarRight" type="MeshInstance3D" parent="PuzzleElements/FinishDiamondBeacon"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.805, 0, 0)
+mesh = SubResource("BoxMesh_beacon_v")
+material_override = SubResource("Mat_beacon")
+
+[node name="Signage" type="Node3D" parent="."]
+
+[node name="EnterEastWord" type="Label3D" parent="Signage"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 19.96, 2.5, 0.25)
+pixel_size = 0.0085
+shaded = false
+double_sided = false
+modulate = Color(0.02, 0.02, 0.03, 1)
+text = "Enter"
+font = ExtResource("8_display")
+font_size = 120
+outline_size = 0
+
+[node name="EnterSouthWord" type="Label3D" parent="Signage"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 15.8, 2.5, 2.46)
+pixel_size = 0.0085
+shaded = false
+double_sided = false
+modulate = Color(0.02, 0.02, 0.03, 1)
+text = "Enter"
+font = ExtResource("8_display")
+font_size = 120
+outline_size = 0

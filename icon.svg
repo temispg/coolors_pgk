@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <clipPath id="clip-c"><circle cx="48.4" cy="76" r="29"/></clipPath>
+    <clipPath id="clip-m"><circle cx="79.6" cy="76" r="29"/></clipPath>
+    <clipPath id="clip-y"><circle cx="64" cy="49" r="29"/></clipPath>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="26" fill="#f2eee6"/>
+  <rect x="5" y="5" width="118" height="118" rx="25" fill="none" stroke="#16151a" stroke-opacity="0.18" stroke-width="2"/>
+  <circle cx="48.4" cy="76" r="29" fill="#00a3e0"/>
+  <circle cx="79.6" cy="76" r="29" fill="#e6007e"/>
+  <circle cx="64" cy="49" r="29" fill="#ffd400"/>
+  <g clip-path="url(#clip-c)"><circle cx="79.6" cy="76" r="29" fill="#2b3990"/></g>
+  <g clip-path="url(#clip-m)"><circle cx="64" cy="49" r="29" fill="#e0301e"/></g>
+  <g clip-path="url(#clip-y)"><circle cx="48.4" cy="76" r="29" fill="#00a05a"/></g>
+  <g clip-path="url(#clip-c)"><g clip-path="url(#clip-m)"><circle cx="64" cy="49" r="29" fill="#16151a"/></g></g>
+</svg>

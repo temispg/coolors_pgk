@@ -1,0 +1,207 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/SettingsPanel.gd" id="1_settings"]
+[ext_resource type="Script" path="res://scripts/ui/InkToggle.gd" id="2_toggle"]
+[ext_resource type="Script" path="res://scripts/ui/InkSlider.gd" id="3_slider"]
+[ext_resource type="FontVariation" path="res://assets/fonts/body_bold.tres" id="4_bodybold"]
+
+[node name="SettingsPanel" type="ColorRect"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.086, 0.082, 0.102, 0.55)
+script = ExtResource("1_settings")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+theme_type_variation = &"Card"
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/Card"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="AccentBar" type="HBoxContainer" parent="CenterContainer/Card/VBox"]
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="C" type="ColorRect" parent="CenterContainer/Card/VBox/AccentBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0, 0.639, 0.878, 1)
+
+[node name="M" type="ColorRect" parent="CenterContainer/Card/VBox/AccentBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0.902, 0, 0.494, 1)
+
+[node name="Y" type="ColorRect" parent="CenterContainer/Card/VBox/AccentBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(1, 0.831, 0, 1)
+
+[node name="Eyebrow" type="Label" parent="CenterContainer/Card/VBox"]
+layout_mode = 2
+theme_type_variation = &"Eyebrow"
+text = "PREFERENCES"
+
+[node name="Title" type="Label" parent="CenterContainer/Card/VBox"]
+layout_mode = 2
+theme_type_variation = &"HeaderLarge"
+theme_override_font_sizes/font_size = 26
+text = "Settings"
+
+[node name="HSeparator1" type="HSeparator" parent="CenterContainer/Card/VBox"]
+layout_mode = 2
+
+[node name="HudEyebrow" type="Label" parent="CenterContainer/Card/VBox"]
+layout_mode = 2
+theme_type_variation = &"Eyebrow"
+text = "HUD"
+
+[node name="TooltipRow" type="HBoxContainer" parent="CenterContainer/Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="TooltipText" type="VBoxContainer" parent="CenterContainer/Card/VBox/TooltipRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 1
+
+[node name="TooltipLabel" type="Label" parent="CenterContainer/Card/VBox/TooltipRow/TooltipText"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_bodybold")
+text = "Colour hover tooltip"
+
+[node name="TooltipDesc" type="Label" parent="CenterContainer/Card/VBox/TooltipRow/TooltipText"]
+layout_mode = 2
+theme_type_variation = &"Caption"
+theme_override_font_sizes/font_size = 13
+text = "C · M · Y breakdown of whatever is under your crosshair."
+
+[node name="TooltipToggle" type="Button" parent="CenterContainer/Card/VBox/TooltipRow"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"MenuItem"
+toggle_mode = true
+button_pressed = true
+script = ExtResource("2_toggle")
+
+[node name="InkPanelRow" type="HBoxContainer" parent="CenterContainer/Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="InkPanelText" type="VBoxContainer" parent="CenterContainer/Card/VBox/InkPanelRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 1
+
+[node name="InkPanelLabel" type="Label" parent="CenterContainer/Card/VBox/InkPanelRow/InkPanelText"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_bodybold")
+text = "Flashlight ink panel"
+
+[node name="InkPanelDesc" type="Label" parent="CenterContainer/Card/VBox/InkPanelRow/InkPanelText"]
+layout_mode = 2
+theme_type_variation = &"Caption"
+theme_override_font_sizes/font_size = 13
+text = "Selected ink and intensity, at the bottom of the screen."
+
+[node name="InkPanelToggle" type="Button" parent="CenterContainer/Card/VBox/InkPanelRow"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"MenuItem"
+toggle_mode = true
+button_pressed = true
+script = ExtResource("2_toggle")
+
+[node name="HSeparator2" type="HSeparator" parent="CenterContainer/Card/VBox"]
+layout_mode = 2
+
+[node name="CameraEyebrow" type="Label" parent="CenterContainer/Card/VBox"]
+layout_mode = 2
+theme_type_variation = &"Eyebrow"
+text = "CAMERA"
+
+[node name="SensHeader" type="HBoxContainer" parent="CenterContainer/Card/VBox"]
+layout_mode = 2
+
+[node name="SensTitle" type="Label" parent="CenterContainer/Card/VBox/SensHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("4_bodybold")
+text = "Mouse sensitivity"
+
+[node name="SensValue" type="Label" parent="CenterContainer/Card/VBox/SensHeader"]
+layout_mode = 2
+theme_type_variation = &"MonoValue"
+text = "1.00×"
+
+[node name="SensSlider" type="HSlider" parent="CenterContainer/Card/VBox"]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+min_value = 0.25
+max_value = 2.5
+step = 0.05
+value = 1.0
+script = ExtResource("3_slider")
+accent = Color(0, 0.639, 0.878, 1)
+
+[node name="FovHeader" type="HBoxContainer" parent="CenterContainer/Card/VBox"]
+layout_mode = 2
+
+[node name="FovTitle" type="Label" parent="CenterContainer/Card/VBox/FovHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("4_bodybold")
+text = "Field of view"
+
+[node name="FovValue" type="Label" parent="CenterContainer/Card/VBox/FovHeader"]
+layout_mode = 2
+theme_type_variation = &"MonoValue"
+text = "80°"
+
+[node name="FovSlider" type="HSlider" parent="CenterContainer/Card/VBox"]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+min_value = 65.0
+max_value = 105.0
+step = 1.0
+value = 80.0
+script = ExtResource("3_slider")
+accent = Color(0.902, 0, 0.494, 1)
+
+[node name="HSeparator3" type="HSeparator" parent="CenterContainer/Card/VBox"]
+layout_mode = 2
+
+[node name="ButtonsRow" type="HBoxContainer" parent="CenterContainer/Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ResetButton" type="Button" parent="CenterContainer/Card/VBox/ButtonsRow"]
+layout_mode = 2
+theme_type_variation = &"GhostButton"
+text = "Reset to defaults"
+
+[node name="Fill" type="Control" parent="CenterContainer/Card/VBox/ButtonsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="CloseButton" type="Button" parent="CenterContainer/Card/VBox/ButtonsRow"]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+text = "DONE"
